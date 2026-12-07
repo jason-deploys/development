@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e10">
+  <meta name="description" content="Explore NextPlay’s curated 2026 gaming watchlist, with anticipation rankings, genres, release targets, and official trailer and screenshot resources.">
+  <title>NextPlay — Your Next Obsession</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main" aria-label="NextPlay home"><img src="assets/icon.svg" width="30" height="30" alt="">NEXT<span>PLAY</span><i>®</i></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="active" href="#discover">Discover</a>
+        <a href="#rankings">The rankings</a>
+        <a href="#stories">The checkpoint</a>
+      </nav>
+      <button class="watchlist-button" id="watchlist-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◇</span> My watchlist <span class="watch-count" id="watch-count">0</span></button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false">☰</button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#discover">Discover</a>
+      <a href="#rankings">The rankings</a>
+      <a href="#stories">The checkpoint</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> NEW WORLDS. BIGGER POSSIBILITIES.</p>
+        <h1 id="hero-title">2026.<br>PLAY WHAT’S<br><span>NEXT.</span></h1>
+        <p class="hero-description">The worlds worth getting lost in. The stories you’ll stay up for. Your next obsession starts right here.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#discover">Explore the games <span aria-hidden="true">↗</span></a>
+          <button class="button button-secondary" id="hero-trailer" type="button"><span aria-hidden="true">▷</span> Watch the spotlight</button>
+        </div>
+        <div class="hero-stats">
+          <span><strong>06</strong> games on our radar</span>
+          <span><strong>04</strong> genres to explore</span>
+          <span><strong>100%</strong> player curiosity</span>
+        </div>
+      </div>
+      <div class="hero-side" aria-hidden="true">THE NEXT CHAPTER IN PLAY — 01 / 06</div>
+      <div class="hero-caption">Explore beyond the ordinary · Illustrative landscape photography</div>
+    </section>
+
+    <div class="ticker" aria-label="Featured themes">
+      <div class="container ticker-track">
+        <span>OPEN WORLDS</span><b>✦</b><span>UNFORGETTABLE STORIES</span><b>✦</b><span>NEXT-GEN EXPERIENCES</span><b>✦</b><span>ONE MORE LEVEL</span>
+      </div>
+    </div>
+
+    <section class="container section" id="discover" aria-labelledby="discover-title">
+      <div class="section-heading">
+        <div><p class="eyebrow muted-eyebrow">THE YEAR AHEAD, CURATED</p><h2 id="discover-title">Big worlds. <span>Bigger expectations.</span></h2></div>
+        <p class="heading-note"><span class="live-dot"></span> The 2026 watchlist</p>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-tabs" role="group" aria-label="Filter by genre">
+          <button class="filter-tab active" type="button" data-genre="all" aria-pressed="true">All games <span>06</span></button>
+          <button class="filter-tab" type="button" data-genre="Action" aria-pressed="false">Action</button>
+          <button class="filter-tab" type="button" data-genre="RPG" aria-pressed="false">RPG</button>
+          <button class="filter-tab" type="button" data-genre="Horror" aria-pressed="false">Horror</button>
+          <button class="filter-tab" type="button" data-genre="Adventure" aria-pressed="false">Adventure</button>
+        </div>
+        <div class="search-sort">
+          <label class="search-field"><span class="sr-only">Search games</span><input id="game-search" type="search" placeholder="Find your next game…" maxlength="100"></label>
+          <label><span class="sr-only">Sort games</span><select id="game-sort"><option value="score">Most anticipated</option><option value="name">Title: A–Z</option><option value="release">Release target</option></select></label>
+        </div>
+      </div>
+      <div class="results-summary"><span id="results-count" role="status" aria-live="polite">Loading the lineup…</span><button id="clear-filters" type="button" hidden>Reset filters ↺</button></div>
+      <div class="games-grid" id="games-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <h3>No games in this view.</h3>
+        <p>Try another search, or save a few games to your watchlist.</p>
+        <button class="button button-primary" id="empty-reset" type="button">Explore all games ↗</button>
+      </div>
+      <p class="data-note">An editorial watchlist, not a definitive “best games” verdict. Ratings are illustrative anticipation scores, not review scores. Release targets are an unverified planning snapshot, not live release status; dates and platforms may change. Check the linked publishers for current information. Landscape artwork is illustrative, not game screenshots. Each game’s details link to official trailers and screenshot resources.</p>
+      <noscript><p class="noscript-message">Enable JavaScript to explore the interactive lineup and watchlist. Visit the official sites for <a href="https://www.rockstargames.com/VI">Grand Theft Auto VI</a>, <a href="https://www.residentevil.com/requiem/">Resident Evil Requiem</a>, <a href="https://crimsondesert.pearlabyss.com/">Crimson Desert</a>, <a href="https://www.xbox.com/games/fable">Fable</a>, <a href="https://pragmatagame.com/">Pragmata</a>, and <a href="https://ioi.dk/007firstlight">007 First Light</a>.</p></noscript>
+    </section>
+
+    <section class="rankings-section" id="rankings" aria-labelledby="rankings-title">
+      <div class="container rankings-layout">
+        <div class="rankings-intro">
+          <p class="eyebrow">THE HYPE IS REAL</p>
+          <h2 id="rankings-title">Top of<br>the <span>watchlist.</span></h2>
+          <p>Ambitious worlds. Bold ideas. The adventures on our editorial radar.</p>
+          <a class="text-link" href="#discover" id="view-ranked">Explore the full lineup ↗</a>
+          <p class="score-key">★ Anticipation, not a verdict.<br>Illustrative excitement, out of 10.</p>
+        </div>
+        <div class="ranking-list" id="ranking-list"></div>
+      </div>
+    </section>
+
+    <section class="container section" id="stories" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <div><p class="eyebrow muted-eyebrow">A LITTLE OFF THE MAIN QUEST</p><h2 id="stories-title">The <span>checkpoint.</span></h2></div>
+        <span class="heading-note">Perspectives for curious players</span>
+      </div>
+      <div class="editorial-grid">
+        <button class="editorial-card" type="button" data-story="worlds">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Illustrative mountains beneath a star-filled sky" width="1100" height="650" loading="lazy">
+          <span class="editorial-shade"></span>
+          <span class="editorial-copy"><small>World building · Perspective</small><strong>Why we keep getting lost in open worlds.</strong><span>It’s about more than a bigger map. ↗</span></span>
+        </button>
+        <button class="editorial-card" type="button" data-story="watchlist">
+          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Illustrative sunlight falling through a forest" width="800" height="650" loading="lazy">
+          <span class="editorial-shade"></span>
+          <span class="editorial-copy"><small>The player’s guide · Perspective</small><strong>Less backlog.<br>More great games.</strong><span>A watchlist that’s actually yours. ↗</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="container newsletter" aria-labelledby="newsletter-title">
+      <div><p class="eyebrow">LESS SCROLLING. MORE PLAYING.</p><h2 id="newsletter-title">Your next adventure is waiting.</h2><p>Save the games that speak to you. Your watchlist stays in this browser when storage is available.</p></div>
+      <button class="button button-primary" id="open-watchlist" type="button">Open my watchlist ↗</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#main" aria-label="NextPlay home"><img src="assets/icon.svg" width="30" height="30" alt="">NEXT<span>PLAY</span></a>
+      <p>Independent discovery for curious players. Not affiliated with game publishers. Game names belong to their respective owners.</p>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
